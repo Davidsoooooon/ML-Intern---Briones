@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "pending_approved_data_run",
-  "generated_at_utc": "2026-11-21T04:32:52+00:00",
-  "evidence_label": "saved Week-6 execution; no new data run",
+  "status": "computed_pending_human_review",
+  "generated_at_utc": "2026-12-02T06:25:51+00:00",
+  "evidence_label": "current verified OOF regeneration",
   "config": {
     "pipeline_version": "w07-action-playbook-v1",
     "seed": 42,
@@ -22,18 +22,150 @@
     "review_minutes_assumed": 15
   },
   "environment": {
-    "python": "3.12.14",
-    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "numpy": "2.4.6",
     "pandas": "2.2.3",
-    "sklearn": "1.8.0",
-    "duckdb": "2.0.1"
+    "sklearn": "1.6.1",
+    "duckdb": "1.3.2"
   },
   "source_audit_notebook_sha256": "668116c85bf56464ef4b1ff68fecc4de1c21487b0a57a445020466f0d2b99a8c",
-  "queue_rows_generated_this_run": 0,
+  "queue_rows_generated_this_run": 250,
   "queue_scope": "five separate 50-page outer-fold queues; no pooled global top-50 claim",
-  "current_fold_metrics": null,
+  "current_fold_metrics": [
+    {
+      "Fold": 1,
+      "Method": "Inner-selected model",
+      "Precision@50": 0.52,
+      "Average precision": 0.416019816,
+      "ROC-AUC": 0.5978348675,
+      "Test base rate": 0.3545717593,
+      "Test pages": 17280
+    },
+    {
+      "Fold": 1,
+      "Method": "Week-4 baseline rule",
+      "Precision@50": 0.78,
+      "Average precision": 0.3575924043,
+      "ROC-AUC": 0.502844708,
+      "Test base rate": 0.3545717593,
+      "Test pages": 17280
+    },
+    {
+      "Fold": 2,
+      "Method": "Inner-selected model",
+      "Precision@50": 0.74,
+      "Average precision": 0.5154809177,
+      "ROC-AUC": 0.5893073843,
+      "Test base rate": 0.4406546555,
+      "Test pages": 14542
+    },
+    {
+      "Fold": 2,
+      "Method": "Week-4 baseline rule",
+      "Precision@50": 0.64,
+      "Average precision": 0.4418203998,
+      "ROC-AUC": 0.501279424,
+      "Test base rate": 0.4406546555,
+      "Test pages": 14542
+    },
+    {
+      "Fold": 3,
+      "Method": "Inner-selected model",
+      "Precision@50": 0.46,
+      "Average precision": 0.5516857081,
+      "ROC-AUC": 0.5946607178,
+      "Test base rate": 0.4446118034,
+      "Test pages": 14606
+    },
+    {
+      "Fold": 3,
+      "Method": "Week-4 baseline rule",
+      "Precision@50": 0.42,
+      "Average precision": 0.445174881,
+      "ROC-AUC": 0.4999922266,
+      "Test base rate": 0.4446118034,
+      "Test pages": 14606
+    },
+    {
+      "Fold": 4,
+      "Method": "Inner-selected model",
+      "Precision@50": 0.6,
+      "Average precision": 0.2845815571,
+      "ROC-AUC": 0.5815881578,
+      "Test base rate": 0.2201689909,
+      "Test pages": 14557
+    },
+    {
+      "Fold": 4,
+      "Method": "Week-4 baseline rule",
+      "Precision@50": 0.44,
+      "Average precision": 0.2295673647,
+      "ROC-AUC": 0.5125838437,
+      "Test base rate": 0.2201689909,
+      "Test pages": 14557
+    },
+    {
+      "Fold": 5,
+      "Method": "Inner-selected model",
+      "Precision@50": 0.4,
+      "Average precision": 0.2624731803,
+      "ROC-AUC": 0.54058898,
+      "Test base rate": 0.2259129358,
+      "Test pages": 14541
+    },
+    {
+      "Fold": 5,
+      "Method": "Week-4 baseline rule",
+      "Precision@50": 0.24,
+      "Average precision": 0.2263498721,
+      "ROC-AUC": 0.5000120619,
+      "Test base rate": 0.2259129358,
+      "Test pages": 14541
+    }
+  ],
   "historical_receipt": "work/outputs/w06_saved_audit_metrics.json",
-  "inner_selection_current_run": null,
+  "inner_selection_current_run": [
+    {
+      "fold": 1,
+      "selected_model": "Random Forest",
+      "inner_mean_p50": {
+        "Logistic Regression": 0.3133333333333333,
+        "Random Forest": 0.5533333333333333
+      }
+    },
+    {
+      "fold": 2,
+      "selected_model": "Random Forest",
+      "inner_mean_p50": {
+        "Logistic Regression": 0.3466666666666667,
+        "Random Forest": 0.49333333333333335
+      }
+    },
+    {
+      "fold": 3,
+      "selected_model": "Random Forest",
+      "inner_mean_p50": {
+        "Logistic Regression": 0.45333333333333337,
+        "Random Forest": 0.66
+      }
+    },
+    {
+      "fold": 4,
+      "selected_model": "Random Forest",
+      "inner_mean_p50": {
+        "Logistic Regression": 0.3266666666666667,
+        "Random Forest": 0.4466666666666666
+      }
+    },
+    {
+      "fold": 5,
+      "selected_model": "Random Forest",
+      "inner_mean_p50": {
+        "Logistic Regression": 0.28,
+        "Random Forest": 0.52
+      }
+    }
+  ],
   "reason_code_dictionary": {
     "MODEL_TOP50": "Within the audited model's 50-page queue for this outer fold.",
     "EARLY_COVERAGE_GAP": "Fewer than 14 observed fact days in the early window.",
@@ -126,8 +258,28 @@
       "Owner role": "Model owner"
     }
   ],
-  "monitoring_baseline": null,
-  "action_counts": null,
+  "monitoring_baseline": {
+    "feature_medians": {
+      "impressions_early": 563.0,
+      "avg_position_early": 7.510120162327146,
+      "position_volatility_early": 3.1819733429023622,
+      "active_days_early": 14.0
+    },
+    "feature_missing_fraction": {
+      "impressions_early": 0.0,
+      "avg_position_early": 0.0,
+      "position_volatility_early": 9.268331435532135e-05,
+      "active_days_early": 0.0
+    },
+    "cohort_proxy_positive_rate": 0.3378836427190636,
+    "queued_data_hold_count": 0
+  },
+  "action_counts": {
+    "REVIEW_INTENT_AND_COMPETITION": 122,
+    "MONITOR_AND_VERIFY_NEED": 121,
+    "REVIEW_SEARCH_INSTABILITY": 4,
+    "PRIORITIZE_DIAGNOSTIC_REVIEW": 3
+  },
   "decay_refresh_conclusion": "Short-window impression decline observed; age decay and causal refresh benefit unmeasured.",
   "artifacts": {
     "saved_audit_receipt": {
@@ -136,7 +288,15 @@
     },
     "precision_figure": {
       "path": "work/figures/w07_validation_precision.svg",
-      "sha256": "19e7769af6e3b21b0d3b808182d76bc3f55d9b54a4f4ebcb62cb95664f3f17c3"
+      "sha256": "377d6ebfa9f92d638ae883aecb401c243b30100bb6468d7516caa84e474a1abf"
+    },
+    "ranked_queue_local_only": {
+      "path": "work/outputs/w07_ranked_action_queue.csv",
+      "sha256": "bdd91d2b64566cad90b248cb9565ed60133ec6792b8baaa68bd12fc689bc3df9"
+    },
+    "action_mix_figure": {
+      "path": "work/figures/w07_action_mix.svg",
+      "sha256": "0b673bdda972b48489f2e7243a35babea20a3378538df8af30e13beb37875682"
     }
   }
 }
