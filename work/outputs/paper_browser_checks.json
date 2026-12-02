@@ -31,10 +31,16 @@
   ],
   "screenshots": [
     "desktop_acknowledgments.png",
+    "desktop_action_counts.png",
+    "desktop_figure_1.png",
+    "desktop_figure_2.png",
     "desktop_recommendations.png",
     "desktop_results.png",
     "desktop_top.png",
     "mobile_acknowledgments.png",
+    "mobile_action_counts.png",
+    "mobile_figure_1.png",
+    "mobile_figure_2.png",
     "mobile_recommendations.png",
     "mobile_results.png",
     "mobile_top.png"

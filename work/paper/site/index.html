@@ -127,7 +127,7 @@ Later impressions &lt; 0.80 × early impressions
 <p>A deliberately invalid control adds the later-to-early impression ratio used to construct the label; its perfect score demonstrates label reconstruction and is discarded. A separate early-impression ablation and held-out permutation diagnostics probe feature dependence, without changing features in response to outer-test results.</p>
 <p>These checks reduce specific leakage risks. They do not make March an untouched future period: the same month had already informed earlier development. Separating feature dates from label dates is not itself forward-time validation.</p></section><section id="results" aria-labelledby="heading-results"><h2 id="heading-results">Results</h2><h3>A modest mean improvement with substantial fold variation</h3>
 <p>The selected model reached <strong>54.4% mean Precision@50</strong>, compared with <strong>50.4%</strong> for the rule. The difference is <strong>4.0 percentage points</strong>. Mean held-out prevalence was <strong>33.72%</strong>; the page-weighted cohort prevalence recorded in the audit was 33.79%.</p>
-<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<p class="table-hint">Scroll sideways to read all columns.</p><div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table class="wide-table">
 <thead>
 <tr>
 <th scope="col">Method</th>
@@ -166,7 +166,7 @@ Later impressions &lt; 0.80 × early impressions
 </figure>
 
 <p>The random forest is both the fixed candidate and the inner-selected model in these saved results, so it is not counted as a second independent success. The main comparison uses the saved November 21 execution so all three methods share one evaluation. The completed December 2 Week-7 regeneration reproduced all ten selected-model and rule Precision@50 values and selected the random forest in every fold. The paper rebuild verifies that agreement and renders the saved aggregates; it does not retrain the models.</p>
-<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<p class="table-hint">Scroll sideways to read all columns.</p><div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table class="wide-table">
 <thead>
 <tr>
 <th scope="col">Fold</th>
@@ -239,7 +239,7 @@ Later impressions &lt; 0.80 × early impressions
 <p><strong>Uncalibrated scores and an untested action policy.</strong> Scores rank pages; they are not verified event probabilities. The reason codes are transparent review heuristics, not causal explanations or model attributions. Applying data-quality holds changes the operational workflow, whose usefulness has not been evaluated by the original Precision@50.</p>
 <p><strong>Reproduction has two levels.</strong> Anyone can inspect the saved aggregate evidence and rebuild this page without warehouse access. Re-running the model and regenerating identified queues requires approved access to the pinned dataset. Package and row-order differences may change results; the exact recorded environment and source hashes are retained.</p></section><section id="recommendations" aria-labelledby="heading-recommendations"><h2 id="heading-recommendations">Ranked recommendations</h2><h3>Review evidence before authorizing an edit</h3>
 <p>The action playbook preserves the model's <strong>within-fold rank</strong> and attaches a proposed review action. The following precedence rules decide what the reviewer should do first; they do not reorder the queue or measure the return from an edit. A held page stays at its original rank.</p>
-<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>
+<p class="table-hint">Scroll sideways to read all columns.</p><div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table class="wide-table">
 <thead>
 <tr>
 <th scope="col">Priority</th>
