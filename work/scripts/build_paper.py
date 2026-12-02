@@ -213,7 +213,7 @@ def markdown_table(headers, rows):
 def summary_table(evidence):
     rows = []
     for method, label in [(SELECTED, "Inner-selected model (random forest)"),
-                          (BASELINE, "Week-4 rule"), (LR, "Logistic regression")]:
+                          (BASELINE, "Baseline rule"), (LR, "Logistic regression")]:
         part = evidence["by_method"][method]
         p50 = [r["Precision@50"] for r in part]
         rows.append([label, f"{mean(p50):.1%}", f"{min(p50):.0%}–{max(p50):.0%}",
@@ -240,12 +240,8 @@ def playbook_status(evidence):
         counts = play.get("action_counts")
         if play["queue_rows_generated_this_run"] != 250 or not counts or sum(counts.values()) != 250:
             raise ValueError("Completed playbook status lacks matching aggregate counts.")
-        source = ("saved completed Week-7 notebook" if play.get("evidence_type") ==
-                  "aggregates_recovered_from_saved_completed_w07_notebook" else "committed playbook receipt")
-        text = ("**Export evidence.** The " + source + " records 250 generated rows "
-                "across five separate historical queues. All proposed actions remain pending human review; "
-                "this is not evidence that an edit was accepted or beneficial. "
-                "The paper uses aggregate counts; the underlying local queue bytes are not published.\n\n")
+        text = ("**Action distribution.** The five historical queues contain 250 proposed review actions. "
+                "Editorial outcomes were not evaluated.\n\n")
         text += markdown_table(["Proposed action", "Pages"], [
             [key.replace("_", " ").lower(), counts[key]] for key in sorted(counts)])
         return text
@@ -312,8 +308,8 @@ def make_charts(evidence):
     for mobile in (False, True):
         suffix = "_mobile" if mobile else ""
         fig, ax = plt.subplots(figsize=(4.2, 4.1) if mobile else (8.4, 3.8), layout="constrained")
-        labels = ["Selected\nmodel", "Week-4\nrule", "Logistic\nregression"] if mobile else [
-            "Inner-selected model", "Week-4 rule", "Logistic regression"]
+        labels = ["Selected\nmodel", "Baseline\nrule", "Logistic\nregression"] if mobile else [
+            "Inner-selected model", "Baseline rule", "Logistic regression"]
         ax.barh([0, 1, 2], means, color=[teal, slate, "#a1acb4"], height=.48)
         ax.axvline(prevalence, color="#777777", linestyle=(0, (4, 3)), linewidth=1.2,
                    label=f"Mean prevalence: {prevalence:.2%}")
@@ -339,7 +335,7 @@ def make_charts(evidence):
             ax.scatter([model], [i], color=teal, s=65, marker="o", zorder=3,
                        label="Selected model" if i == 0 else None)
             ax.scatter([rule], [i], color=slate, s=55, marker="s", zorder=3,
-                       label="Week-4 rule" if i == 0 else None)
+                       label="Baseline rule" if i == 0 else None)
             ax.annotate(f"{model:.0%}", (model, i), xytext=(0, 12), textcoords="offset points",
                         ha="center", color=teal, fontsize=11, fontweight="bold")
             ax.annotate(f"{rule:.0%}", (rule, i), xytext=(0, -20), textcoords="offset points",
@@ -417,7 +413,6 @@ def build():
 <main id="paper">
 <article>
 <header class="paper-header">
-<p class="eyebrow">FLYRANK ML INTERNSHIP · STUDENT CAPSTONE</p>
 <h1>{title}</h1>
 <p class="subtitle">A client-grouped audit of short-window impression decline.</p>
 <div class="byline"><span>Davidson C. Briones</span><time datetime="{doc['date']}">{doc['display_date']}</time></div>
@@ -425,7 +420,7 @@ def build():
 </header>
 <details class="mobile-contents"><summary>Contents</summary><nav aria-label="Paper contents on mobile"><ol>{navigation}</ol></nav></details>
 {''.join(body)}
-<footer class="paper-footer"><a href="#top">Back to top</a><span>Aggregate evidence · Human review required</span></footer>
+<footer class="paper-footer"><a href="#top">Back to top</a></footer>
 </article>
 </main></div></body></html>
 """
