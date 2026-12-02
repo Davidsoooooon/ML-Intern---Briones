@@ -1,0 +1,124 @@
+name: research-paper
+
+on:
+  push:
+    branches: [main, codex/ship-paper]
+    paths:
+      - "work/paper/**"
+      - "work/scripts/build_paper.py"
+      - "work/scripts/check_paper.py"
+      - "work/scripts/run_capstone.py"
+      - "work/scripts/check_paper_browser.py"
+      - "work/requirements-paper.txt"
+      - "work/notebooks/capstone.ipynb"
+      - "work/notebooks/w06_validation_audit.ipynb"
+      - "work/notebooks/w07_action_playbook.ipynb"
+      - "work/outputs/w06_saved_audit_metrics.json"
+      - "work/outputs/w07_metrics.json"
+      - ".github/workflows/paper.yml"
+  pull_request:
+    paths:
+      - "work/paper/**"
+      - "work/scripts/**"
+      - "work/requirements-paper.txt"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-paper-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      source-sha: ${{ steps.persist.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: work/requirements-paper.txt
+      - name: Install paper-only dependencies
+        run: python -m pip install -r work/requirements-paper.txt
+      - name: Execute the capstone and verify the artifact
+        run: python work/scripts/run_capstone.py
+      - name: Check desktop and mobile browser layouts
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python work/scripts/check_paper_browser.py
+      - name: Preserve checked artifacts
+        id: persist
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work/notebooks/capstone.ipynb work/paper/site work/figures/paper_precision_mean.svg work/figures/paper_precision_mean_mobile.svg work/figures/paper_precision_folds.svg work/figures/paper_precision_folds_mobile.svg work/outputs/paper_build.json work/outputs/paper_checks.json work/outputs/paper_action_evidence.json work/outputs/paper_browser_checks.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record executed capstone and verified public paper artifacts"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Upload inspected paper for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-paper-review
+          path: |
+            work/paper/site
+            work/notebooks/capstone.ipynb
+            work/outputs/paper_build.json
+            work/outputs/paper_checks.json
+            work/outputs/paper_action_evidence.json
+            work/outputs/paper_browser_checks.json
+            work/paper/review
+      - name: Upload only the public page
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: work/paper/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy the checked paper
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.source-sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the live bytes and record the exact URL
+        env:
+          PAPER_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python work/scripts/check_paper.py --live-url "$PAPER_URL" --record-url
+      - name: Commit the verified submission URL
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add submission/paper_url.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified public research paper URL"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
