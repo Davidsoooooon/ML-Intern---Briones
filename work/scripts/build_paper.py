@@ -178,6 +178,11 @@ def load_evidence():
     if playbook["status"] == "computed_pending_human_review":
         if recovered is None or recovered["action_counts"] != playbook["action_counts"]:
             raise ValueError("Completed Week-7 receipt and notebook action counts differ.")
+        for key in ("precision_figure", "action_mix_figure"):
+            artifact = playbook["artifacts"][key]
+            source = ROOT / artifact["path"]
+            if hashlib.sha256(source.read_bytes()).hexdigest() != artifact["sha256"]:
+                raise ValueError("A Week-7 figure differs from the original Colab export.")
         current = playbook["current_fold_metrics"]
         if len(current) != 10:
             raise ValueError("Expected both methods on all five regenerated folds.")
@@ -376,9 +381,14 @@ def build():
         content = re.sub(r'(<img[^>]+>)\s*(<figcaption>)', r'\1</picture>\2', content)
         # Scope header cells and make tables keyboard-scrollable on small screens.
         content = content.replace("<th>", '<th scope="col">')
-        content = re.sub(r"<table>(.*?)</table>",
-                        r'<div class="table-scroll" role="region" aria-label="Research table" tabindex="0"><table>\1</table></div>',
-                        content, flags=re.S)
+        def wrap_table(match):
+            inner = match.group(1)
+            wide = inner.count('<th scope="col">') > 2
+            table_class = ' class="wide-table"' if wide else ""
+            hint = '<p class="table-hint">Scroll sideways to read all columns.</p>' if wide else ""
+            return (hint + '<div class="table-scroll" role="region" aria-label="Research table" tabindex="0">'
+                    + '<table' + table_class + '>' + inner + '</table></div>')
+        content = re.sub(r"<table>(.*?)</table>", wrap_table, content, flags=re.S)
         body.append(f'<section id="{section["id"]}" aria-labelledby="heading-{section["id"]}">'
                     f'<h2 id="heading-{section["id"]}">{html.escape(section["title"])}</h2>{content}</section>')
     navigation = "".join(

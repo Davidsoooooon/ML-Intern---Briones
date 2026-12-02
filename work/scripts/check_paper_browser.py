@@ -23,11 +23,15 @@ with sync_playwright() as driver:
         assert page.locator("h1").count() == 1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name + " overflows"
         assert page.locator("img").evaluate_all("images => images.every(i => i.complete && i.naturalWidth > 0)"), name + " has an unloaded image"
+        assert page.locator("table:not(.wide-table)").evaluate_all("tables => tables.every(t => t.scrollWidth <= t.parentElement.clientWidth + 1)"), name + " hides a compact table column"
         if name != "narrow":
             page.screenshot(path=str(review / (name + "_top.png")))
             for section in ("results", "recommendations", "acknowledgments"):
                 page.locator("#" + section).scroll_into_view_if_needed()
                 page.screenshot(path=str(review / (name + "_" + section + ".png")))
+            for index, figure in enumerate(page.locator("figure").all(), start=1):
+                figure.screenshot(path=str(review / (name + "_figure_" + str(index) + ".png")))
+            page.locator("#recommendations table").last.screenshot(path=str(review / (name + "_action_counts.png")))
         if width < 821:
             page.locator(".mobile-contents summary").click()
             page.locator('.mobile-contents a[href="#results"]').click()
