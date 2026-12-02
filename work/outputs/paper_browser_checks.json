@@ -1,0 +1,43 @@
+{
+  "engine": "Chromium",
+  "checks": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "document_overflow": false,
+      "images_loaded": true,
+      "page_errors": [],
+      "print_header_hidden": true
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "document_overflow": false,
+      "images_loaded": true,
+      "page_errors": [],
+      "print_header_hidden": true
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 740,
+      "document_overflow": false,
+      "images_loaded": true,
+      "page_errors": [],
+      "print_header_hidden": true
+    }
+  ],
+  "screenshots": [
+    "desktop_acknowledgments.png",
+    "desktop_recommendations.png",
+    "desktop_results.png",
+    "desktop_top.png",
+    "mobile_acknowledgments.png",
+    "mobile_recommendations.png",
+    "mobile_results.png",
+    "mobile_top.png"
+  ],
+  "physical_phone_test_performed": false
+}

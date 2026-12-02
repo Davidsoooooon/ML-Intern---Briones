@@ -1,0 +1,10 @@
+{
+  "sections": 9,
+  "abstract_sentences": 5,
+  "figures": 2,
+  "public_files": 8,
+  "source_evidence": "saved Week-6 execution, verified against aggregate receipt",
+  "playbook_status": "computed_pending_human_review",
+  "browser_checks": "Recorded separately in work/outputs/paper_browser_checks.json",
+  "physical_phone_test_performed": false
+}

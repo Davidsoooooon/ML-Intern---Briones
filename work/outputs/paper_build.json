@@ -1,0 +1,29 @@
+{
+  "evidence_type": "saved_executed_w06_outputs_not_a_new_model_run",
+  "source_notebook": "work/notebooks/w06_validation_audit.ipynb",
+  "source_notebook_sha256": "668116c85bf56464ef4b1ff68fecc4de1c21487b0a57a445020466f0d2b99a8c",
+  "source_receipt_sha256": "1eebcc5a43d853972affc2d96022df8e13de93b79af8dae8b7d24e048171fd11",
+  "cohort_pages": 75526,
+  "cohort_clients": 37,
+  "playbook_status": "computed_pending_human_review",
+  "week7_receipt_sha256": "f5fda8f8f1c2d5c8a7cae95d475ac3ceb2bec3e04e17a7428c32e6f26321d0ea",
+  "week7_generated_at_utc": "2026-12-02T06:25:51+00:00",
+  "page_source": "work/paper/manuscript.json",
+  "source_snapshot": "8eaeba2a5e92d628e4bac33af6d059e9b5c14e2d",
+  "mean_precision_at_50": {
+    "Inner-selected model": 0.544,
+    "Week-4 baseline rule": 0.504,
+    "Logistic Regression": 0.3
+  },
+  "model_fit_performed_by_paper_build": false,
+  "public_files": [
+    ".nojekyll",
+    "assets/precision_folds.svg",
+    "assets/precision_folds_mobile.svg",
+    "assets/precision_mean.svg",
+    "assets/precision_mean_mobile.svg",
+    "favicon.svg",
+    "index.html",
+    "style.css"
+  ]
+}

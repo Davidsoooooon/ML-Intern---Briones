@@ -1,0 +1,14 @@
+{
+  "status": "computed_pending_human_review",
+  "evidence_label": "current verified OOF regeneration",
+  "source_notebook": "work/notebooks/w07_action_playbook.ipynb",
+  "source_notebook_sha256": "f65560cb1d3c6f47e4be34eac3da79367250849ba3b34ec718beb9b401984682",
+  "queue_rows_generated_this_run": 250,
+  "action_counts": {
+    "REVIEW_INTENT_AND_COMPETITION": 122,
+    "MONITOR_AND_VERIFY_NEED": 121,
+    "REVIEW_SEARCH_INSTABILITY": 4,
+    "PRIORITIZE_DIAGNOSTIC_REVIEW": 3
+  },
+  "checks_passed": 9
+}
