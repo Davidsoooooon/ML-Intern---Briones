@@ -73,7 +73,7 @@ for section in doc["sections"]:
         ))
 cells.append(nbformat.v4.new_markdown_cell(
     "## Artifact verification\n\n"
-    "The final cell verifies source provenance, paper sections, figures, relative assets, "
+    "The following code cell verifies source provenance, paper sections, figures, relative assets, "
     "credit, and publication-directory contents. It does not assert a physical phone test, "
     "warehouse rerun, completed human review, or portal submission."
 ))
@@ -85,6 +85,15 @@ cells.append(nbformat.v4.new_code_cell(
     "if checks['playbook_status'] == 'pending_approved_data_run':\n"
     "    print('The committed Week-7 export evidence still needs updating before claiming complete assignment readiness.')"
 ))
+# Keep the showcase material last, including when CI regenerates this notebook.
+for key in ("demo_outline", "shareable_cuts"):
+    content = doc["showcase"][key]
+    for token, value in paper.replacements(evidence).items():
+        content = content.replace("{{" + token + "}}", value)
+    if "{{" in content or "}}" in content:
+        raise ValueError("Unresolved showcase token.")
+    cells.append(nbformat.v4.new_markdown_cell(content))
+
 notebook = nbformat.v4.new_notebook(cells=cells, metadata={
     "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
     "language_info": {"name": "python"},

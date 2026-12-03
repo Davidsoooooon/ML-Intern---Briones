@@ -13,6 +13,8 @@ python work/scripts/run_capstone.py
 
 This generates and executes `work/notebooks/capstone.ipynb` top to bottom, writes the page and four SVGs (desktop and mobile versions of two charts), and saves aggregate build/check receipts under `work/outputs/`. GitHub Actions separately checks Chromium at desktop and two mobile viewport sizes and retains screenshots in its review artifact. This is an emulated browser check, not a physical-phone test.
 
+For **Tell the Story**, the notebook closes with a timed five-minute demo outline, followed immediately by a social post and a three-sentence employer summary. Their source is the `showcase` object in `manuscript.json`; the generator preserves these final two markdown cells on every rebuild. The case-study framing remains in the paper's Abstract and Introduction.
+
 For a page-only rebuild:
 
 ```bash
